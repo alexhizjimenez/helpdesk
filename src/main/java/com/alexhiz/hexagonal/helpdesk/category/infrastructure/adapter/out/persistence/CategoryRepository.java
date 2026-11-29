@@ -9,7 +9,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
-public interface CategoryRepository extends JpaRepository<CategoryEntity, UUID> {
+public interface CategoryRepository extends JpaRepository<CategoryEntity, Long> {
     boolean existsByName(String name);
     List<CategoryEntity> findByDepartmentId(UUID departmentId);
     List<CategoryEntity> findByDepartmentIdAndActiveTrue(UUID departmentId);

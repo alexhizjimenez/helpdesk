@@ -3,14 +3,10 @@ package com.alexhiz.hexagonal.helpdesk.sla.application.service;
 import java.util.List;
 import java.util.UUID;
 
+import com.alexhiz.hexagonal.helpdesk.sla.application.port.in.*;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.alexhiz.hexagonal.helpdesk.sla.application.port.in.CreateSlaUseCase;
-import com.alexhiz.hexagonal.helpdesk.sla.application.port.in.DeleteSlaUseCase;
-import com.alexhiz.hexagonal.helpdesk.sla.application.port.in.GetSlaByIdUseCase;
-import com.alexhiz.hexagonal.helpdesk.sla.application.port.in.ListSlasUseCase;
-import com.alexhiz.hexagonal.helpdesk.sla.application.port.in.UpdateSlaUseCase;
 import com.alexhiz.hexagonal.helpdesk.sla.application.port.out.SlaRepositoryPort;
 import com.alexhiz.hexagonal.helpdesk.sla.domain.exception.SlaAlreadyExistException;
 import com.alexhiz.hexagonal.helpdesk.sla.domain.exception.SlaNotFoundException;
@@ -23,7 +19,7 @@ import lombok.extern.slf4j.Slf4j;
 @RequiredArgsConstructor
 @Slf4j
 public class SlaService
-        implements CreateSlaUseCase, GetSlaByIdUseCase, ListSlasUseCase, DeleteSlaUseCase, UpdateSlaUseCase {
+        implements CreateSlaUseCase, GetSlaByIdUseCase, ListSlasUseCase, DeleteSlaUseCase, UpdateSlaUseCase, RestoreSlaUseCase {
     private final SlaRepositoryPort slaRepositoryPort;
 
     @Override
@@ -41,11 +37,11 @@ public class SlaService
     @Transactional
     public Sla update(UUID id, Sla sla) {
         var name = sla.getName().trim();
-        if (slaRepositoryPort.existsByNameAndIdNot(name, id)) {
+        if (slaRepositoryPort.existsByNameAndPublicIdNot(name, id)) {
             throw new SlaAlreadyExistException(name);
         }
 
-        Sla updatingSla = slaRepositoryPort.getById(id).orElseThrow(() -> new SlaNotFoundException(id));
+        Sla updatingSla = slaRepositoryPort.getByPublicId(id).orElseThrow(() -> new SlaNotFoundException(id));
 
         updatingSla.setName(name);
         updatingSla.setPriority(sla.getPriority());
@@ -59,9 +55,6 @@ public class SlaService
     @Override
     @Transactional
     public void delete(UUID id) {
-        if (!slaRepositoryPort.existsById(id)) {
-            throw new SlaNotFoundException(id);
-        }
         slaRepositoryPort.delete(id);
     }
 
@@ -72,7 +65,11 @@ public class SlaService
 
     @Override
     public Sla getById(UUID id) {
-        return slaRepositoryPort.getById(id).orElseThrow(() -> new SlaNotFoundException(id));
+        return slaRepositoryPort.getByPublicId(id).orElseThrow(() -> new SlaNotFoundException(id));
     }
 
+    @Override
+    public Sla restore(UUID id) {
+        return slaRepositoryPort.restoreSla(id);
+    }
 }

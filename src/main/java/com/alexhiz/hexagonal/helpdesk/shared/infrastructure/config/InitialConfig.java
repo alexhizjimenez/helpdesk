@@ -178,10 +178,11 @@ public class InitialConfig implements CommandLineRunner {
 
 
     private void seedSlas() {
-        createSlaIfAbsent("SLA Low", SlaPriotity.LOW, "240", "1440");
-        createSlaIfAbsent("SLA Medium", SlaPriotity.MEDIUM, "120", "720");
-        createSlaIfAbsent("SLA High", SlaPriotity.HIGH, "60", "240");
-        createSlaIfAbsent("SLA Critical", SlaPriotity.CRITICAL, "30", "120");
+        createSlaIfAbsent("LOW", SlaPriotity.LOW, "240", "1440");
+        createSlaIfAbsent("MEDIUM", SlaPriotity.MEDIUM, "120", "720");
+        createSlaIfAbsent("HIGH", SlaPriotity.HIGH, "60", "240");
+        createSlaIfAbsent("CRITICAL", SlaPriotity.CRITICAL, "30", "120");
+        createSlaIfAbsent("URGENT", SlaPriotity.URGENT, "15", "30");
     }
 
 
@@ -193,7 +194,7 @@ public class InitialConfig implements CommandLineRunner {
                 .priority(priority)
                 .responseTimeMinutes(responseMin)
                 .resolutionTimeMinutes(resolutionMin)
-                .active("true")
+                .active(true)
                 .build());
     }
 }

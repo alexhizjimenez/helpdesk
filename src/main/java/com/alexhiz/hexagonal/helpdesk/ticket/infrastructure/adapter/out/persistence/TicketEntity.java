@@ -63,7 +63,7 @@ public class TicketEntity {
 
     private UUID assignedTo;
 
-    private UUID slaPolicyId;
+    private Long slaPolicyId;
 
     @CreationTimestamp
     @Column (name = "opened_at", nullable = false, updatable = false)

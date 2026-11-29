@@ -3,18 +3,11 @@ package com.alexhiz.hexagonal.helpdesk.sla.infrastructure.adapter.in.rest;
 import java.util.List;
 import java.util.UUID;
 
+import com.alexhiz.hexagonal.helpdesk.sla.application.port.in.*;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
-import com.alexhiz.hexagonal.helpdesk.sla.application.port.in.CreateSlaUseCase;
-import com.alexhiz.hexagonal.helpdesk.sla.application.port.in.DeleteSlaUseCase;
-import com.alexhiz.hexagonal.helpdesk.sla.application.port.in.GetSlaByIdUseCase;
-import com.alexhiz.hexagonal.helpdesk.sla.application.port.in.ListSlasUseCase;
-import com.alexhiz.hexagonal.helpdesk.sla.application.port.in.UpdateSlaUseCase;
 import com.alexhiz.hexagonal.helpdesk.sla.infrastructure.adapter.in.rest.dto.SlaRequest;
 import com.alexhiz.hexagonal.helpdesk.sla.infrastructure.adapter.in.rest.dto.SlaResponse;
 
@@ -24,11 +17,6 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.PathVariable;
 
 @RestController
 @RequestMapping("/api/sla")
@@ -40,6 +28,7 @@ public class SlaController {
     private final GetSlaByIdUseCase getSlaByIdUseCase;
     private final DeleteSlaUseCase deleteSlaUseCase;
     private final UpdateSlaUseCase updateSlaUseCase;
+    private final RestoreSlaUseCase restoreSlaUseCase;
 
     @PostMapping
     @Operation(summary = "Crea una política SLA", description = "Crea una nueva política de SLA")
@@ -89,5 +78,14 @@ public class SlaController {
             @Parameter(description = "Identificador único del SLA") @PathVariable UUID id) {
         deleteSlaUseCase.delete(id);
         return ResponseEntity.noContent().build();
+    }
+
+    @PatchMapping("/{id}/restore")
+    @Operation(summary = "Restaurar una política SLA", description = "Restaurar una política de SLA por su identificador")
+    @ApiResponse(responseCode = "204", description = "Política SLA restaurada correctamente")
+    @ApiResponse(responseCode = "404", description = "Política SLA no encontrada")
+    public ResponseEntity<SlaResponse> restore(
+            @Parameter(description = "Identificador único del SLA") @PathVariable UUID id) {
+        return ResponseEntity.status(HttpStatus.OK).body(SlaResponse.from( restoreSlaUseCase.restore(id)));
     }
 }

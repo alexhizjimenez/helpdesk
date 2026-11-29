@@ -4,5 +4,6 @@ public enum SlaPriotity {
     LOW,
     MEDIUM,
     HIGH,
-    CRITICAL
+    CRITICAL,
+    URGENT
 }

@@ -12,15 +12,18 @@ public interface SlaRepositoryPort {
 
     void delete(UUID id);
 
-    Optional<Sla> getById(UUID id);
+    Optional<Sla> getByPublicId(UUID id);
 
     List<Sla> findAll();
 
-    boolean existsById(UUID id);
+    boolean existsByPublicId(UUID id);
 
     boolean existsByName(String name);
 
-    boolean existsByNameAndIdNot(String name, UUID id);
+    boolean existsByNameAndPublicIdNot(String name, UUID id);
 
     Optional<Sla> getByPriority(SlaPriotity priotity);
+
+    Sla restoreSla(UUID id);
+
 }
