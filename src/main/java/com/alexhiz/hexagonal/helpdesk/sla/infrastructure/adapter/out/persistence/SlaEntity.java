@@ -21,8 +21,11 @@ import lombok.Setter;
 public class SlaEntity {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.UUID)
-    private UUID id;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    
+    @Column(name = "public_id", nullable = false)
+    private UUID publicId;
 
     @Column(name = "name", nullable = false, length = 150)
     private String name;
@@ -38,7 +41,7 @@ public class SlaEntity {
     private String resolutionTimeMinutes;
 
     @Column(name = "active", nullable = false)
-    private String active;
+    private Boolean active;
 
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
@@ -46,14 +49,20 @@ public class SlaEntity {
     @Column(name = "updated_at", nullable = false)
     private LocalDateTime updatedAt;
 
+    @Column(name = "deleted_at", nullable = true)
+    private LocalDateTime deletedAt;
+
     @PrePersist
     public void prePersist() {
         this.createdAt = LocalDateTime.now();
         if (this.active == null) {
-            this.active = "true";
+            this.active = true;
         }
         if (this.updatedAt == null) {
             this.updatedAt = LocalDateTime.now();
+        }
+        if(this.publicId == null) {
+        	this.publicId = UUID.randomUUID();
         }
     }
 

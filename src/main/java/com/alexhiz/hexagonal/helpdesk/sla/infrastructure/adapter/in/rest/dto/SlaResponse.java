@@ -15,13 +15,15 @@ public record SlaResponse(
         SlaPriotity priority,
         String responseTimeMinutes,
         String resolutionTimeMinutes,
-        String active,
+        Boolean active,
         LocalDateTime createdAt,
-        LocalDateTime updatedAt) {
+        LocalDateTime updatedAt,
+        LocalDateTime deletedAt) {
 
     public static SlaResponse from(Sla sla) {
-        return SlaResponse.builder().id(sla.getId()).name(sla.getName()).priority(sla.getPriority())
+        return SlaResponse.builder().id(sla.getPublicId()).name(sla.getName()).priority(sla.getPriority())
                 .resolutionTimeMinutes(sla.getResolutionTimeMinutes()).responseTimeMinutes(sla.getResponseTimeMinutes())
-                .active(sla.getActive()).createdAt(sla.getCreatedAt()).updatedAt(sla.getUpdatedAt()).build();
+                .active(sla.getActive()).createdAt(sla.getCreatedAt()).updatedAt(sla.getUpdatedAt())
+                .deletedAt(sla.getDeletedAt()).build();
     }
 }

@@ -33,7 +33,7 @@ public class Ticket {
 
     private UUID assignedTo;
 
-    private UUID slaPolicyId;
+    private Long slaPolicyId;
 
     private LocalDateTime openedAt;
     private LocalDateTime assignedAt;

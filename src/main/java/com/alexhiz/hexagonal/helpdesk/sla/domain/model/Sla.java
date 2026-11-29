@@ -13,12 +13,14 @@ import java.util.UUID;
 @EqualsAndHashCode(onlyExplicitlyIncluded = true)
 public class Sla {
     @EqualsAndHashCode.Include
-    private UUID id;
+    private Long id;
+    private UUID publicId;
     private String name;
     private SlaPriotity priority;
     private String responseTimeMinutes;
     private String resolutionTimeMinutes;
-    private String active;
+    private Boolean active;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
+    private LocalDateTime deletedAt;
 }
